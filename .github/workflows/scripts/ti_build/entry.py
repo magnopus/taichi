@@ -55,6 +55,8 @@ def build_wheel(python: Command, pip: Command) -> None:
     if platform.system() == "Linux":
         if is_manylinux2014():
             extra.extend(["-p", "manylinux2014_x86_64"])
+        elif platform.machine() == "aarch64":
+            extra.extend(["-p", "manylinux_2_27_aarch64"])
         else:
             extra.extend(["-p", "manylinux_2_27_x86_64"])
 
